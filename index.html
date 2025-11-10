@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10G Ethernet Implementation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>10 Gigabit Ethernet Implementation</h1>
+            <p class="subtitle">Encoding • Framing • Modulation • Multiplexing • Network Diameter</p>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <div class="input-group">
+                <label for="dataInput">Input Data (Payload):</label>
+                <input type="text" id="dataInput" value="Hello10GEthernet" placeholder="Enter data to transmit...">
+            </div>
+            <button id="runBtn" class="btn-primary">Run Simulation</button>
+            <button id="downloadBtn" class="btn-secondary">Download All Code</button>
+        </section>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="encoding">64b/66b Encoding</button>
+            <button class="tab-btn" data-tab="framing">Ethernet Framing</button>
+            <button class="tab-btn" data-tab="modulation">NRZ-I Modulation</button>
+            <button class="tab-btn" data-tab="multiplexing">4-Lane Multiplexing</button>
+            <button class="tab-btn" data-tab="diameter">Network Diameter</button>
+        </div>
+
+        <!-- Tab Contents -->
+        <div id="encoding" class="tab-content active">
+            <h2>64b/66b Line Encoding</h2>
+            <p class="description">
+                Converts 64-bit data blocks into 66-bit blocks by adding a 2-bit sync header (01 for data, 10 for control). This ensures DC balance and facilitates clock recovery.
+            </p>
+            <div id="encodingOutput" class="output-box"></div>
+        </div>
+
+        <div id="framing" class="tab-content">
+            <h2>Ethernet Frame Structure</h2>
+            <p class="description">
+                IEEE 802.3 Ethernet frame format with all components including preamble, addresses, payload, and FCS.
+            </p>
+            <div id="framingOutput" class="output-box"></div>
+        </div>
+
+        <div id="modulation" class="tab-content">
+            <h2>NRZ-I Modulation</h2>
+            <p class="description">
+                Non-Return-to-Zero Inverted: Signal transitions on '1' bits, stays constant on '0' bits. Provides better clock recovery than standard NRZ.
+            </p>
+            <div id="modulationOutput" class="output-box"></div>
+        </div>
+
+        <div id="multiplexing" class="tab-content">
+            <h2>4-Lane Multiplexing (10GBASE-R)</h2>
+            <p class="description">
+                Data distributed across 4 physical lanes, each operating at 2.5 Gbps (4 × 2.5 = 10 Gbps).
+            </p>
+            <div id="multiplexingOutput" class="output-box"></div>
+        </div>
+
+        <div id="diameter" class="tab-content">
+            <h2>Network Diameter Calculations</h2>
+            <p class="description">
+                Critical timing parameters for 10GBASE-LR (Long Range) supporting up to 10km on single-mode fiber.
+            </p>
+            <div id="diameterOutput" class="output-box"></div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p><strong>Implementation Details:</strong> This demonstrates IEEE 802.3ae 10G Ethernet standards including 64b/66b encoding (Clause 49), MAC frame structure (Clause 3), and physical layer specifications.</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="src/encoder.js"></script>
+    <script src="src/framing.js"></script>
+    <script src="src/modulation.js"></script>
+    <script src="src/multiplexing.js"></script>
+    <script src="src/network.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
